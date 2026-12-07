@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLUIDA STATIS: Explore, Experiment, and Learn</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Library Chart.js untuk grafik interaktif tekanan hidrostatis -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- HALAMAN PEMBUKA (LANDING PAGE) -->
+    <section id="landing-page" class="active-screen">
+        <div class="landing-container">
+            <div class="landing-left">
+                <span class="badge-subject">FISIKA SMA KELAS XI • KURIKULUM NASIONAL</span>
+                <h1>FLUIDA STATIS:<br><span>Explore, Experiment, and Learn</span></h1>
+                <p class="subtitle">Media pembelajaran interaktif berbasis eksplorasi, simulasi laboratorium virtual, dan pembelajaran mendalam yang kontekstual.</p>
+                
+                <!-- Ilustrasi Animasi Fenomena Fluida -->
+                <div class="hero-illustration">
+                    <svg viewBox="0 0 320 140" class="fluid-svg">
+                        <rect x="20" y="20" width="280" height="100" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+                        <path d="M22 55 Q 90 45, 160 55 T 298 55 L 298 118 L 22 118 Z" fill="#38bdf8" opacity="0.7"/>
+                        <path d="M22 65 Q 90 75, 160 65 T 298 65 L 298 118 L 22 118 Z" fill="#0284c7" opacity="0.5"/>
+                        <!-- Benda Terapung -->
+                        <rect x="75" y="42" width="36" height="24" rx="4" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+                        <!-- Benda Melayang -->
+                        <circle cx="165" cy="85" r="14" fill="#10b981" stroke="#047857" stroke-width="2"/>
+                        <!-- Benda Tenggelam -->
+                        <polygon points="240,95 260,95 265,116 235,116" fill="#64748b" stroke="#334155" stroke-width="2"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="landing-right">
+                <div class="login-card">
+                    <h2>Identitas Peserta Didik</h2>
+                    <p>Silakan isi data diri Anda sebelum memulai eksplorasi pembelajaran.</p>
+                    <form id="student-form">
+                        <div class="form-group">
+                            <label for="student-name">Nama Lengkap</label>
+                            <input type="text" id="student-name" placeholder="Contoh: Budi Santoso" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-class">Kelas</label>
+                            <input type="text" id="student-class" placeholder="Contoh: XI IPA 1" required>
+                        </div>
+                        <button type="submit" class="btn-primary full-width">MULAI BELAJAR 🚀</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- APLIKASI UTAMA (SETELAH LOGIN) -->
+    <div id="main-app" class="hidden">
+        <!-- HEADER & IDENTITAS -->
+        <header class="top-bar">
+            <div class="brand">
+                <strong>FLUIDA STATIS</strong> <small>| Fisika XI</small>
+            </div>
+            <div class="student-badge" id="display-student-info">
+                Siswa: - | Kelas: -
+            </div>
+            <button id="menu-toggle" class="mobile-menu-btn" aria-label="Menu">☰</button>
+        </header>
+
+        <div class="app-layout">
+            <!-- NAVIGASI UTAMA -->
+            <nav id="sidebar-nav" class="sidebar">
+                <ul>
+                    <li><button class="nav-btn active" data-target="beranda">🏠 Beranda</button></li>
+                    <li><button class="nav-btn" data-target="tujuan">🎯 Tujuan Pembelajaran</button></li>
+                    <li><button class="nav-btn" data-target="peta-konsep">🗺️ Peta Konsep</button></li>
+                    <li><button class="nav-btn" data-target="materi">📘 Materi Pembelajaran</button></li>
+                    <li><button class="nav-btn" data-target="lab-virtual">🧪 Laboratorium Virtual</button></li>
+                    <li><button class="nav-btn" data-target="kuis">⚡ Kuis Interaktif</button></li>
+                    <li><button class="nav-btn" data-target="evaluasi">📝 Evaluasi Akhir</button></li>
+                    <li><button class="nav-btn" data-target="refleksi">💭 Refleksi Pembelajaran</button></li>
+                </ul>
+            </nav>
+
+            <!-- KONTEN UTAMA -->
+            <main class="content-area">
+
+                <!-- 1. BERANDA -->
+                <section id="beranda" class="content-section active">
+                    <div class="card hero-welcome">
+                        <h2>Selamat Datang, <span id="welcome-name">Peserta Didik</span>! 👋</h2>
+                        <p>Mari jelajahi hukum-hukum alam yang mengatur zat cair dan gas dalam keadaan diam. Mengapa kapal baja raksasa bisa mengapung, sementara jarum jahit kecil bisa tenggelam? Semuanya akan terjawab di sini!</p>
+                        <div class="quick-cards">
+                            <div class="q-card" onclick="navigateTo('materi')">
+                                <h3>📘 Pahami Konsep</h3>
+                                <p>5 topik inti lengkap dengan animasi, rumus SI, contoh soal, dan fenomena nyata.</p>
+                            </div>
+                            <div class="q-card" onclick="navigateTo('lab-virtual')">
+                                <h3>🧪 Eksperimen Virtual</h3>
+                                <p>Ubah kedalaman, massa jenis, dan luas piston secara interaktif dan real-time.</p>
+                            </div>
+                            <div class="q-card" onclick="navigateTo('kuis')">
+                                <h3>⚡ Uji Pemahaman</h3>
+                                <p>Latihan kuis berumpan balik langsung dan evaluasi akhir terintegrasi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. TUJUAN PEMBELAJARAN -->
+                <section id="tujuan" class="content-section">
+                    <div class="card">
+                        <h2>🎯 Capaian & Tujuan Pembelajaran</h2>
+                        <div class="cp-box">
+                            <strong>Capaian Pembelajaran (CP):</strong> Peserta didik memahami fluida statis serta mampu menerapkan konsep dan prinsipnya dalam menyelesaikan masalah kehidupan sehari-hari.
+                        </div>
+                        <h3>Tujuan Pembelajaran:</h3>
+                        <ul class="styled-list">
+                            <li><strong>1. Karakteristik Fluida Statis:</strong> Menjelaskan sifat dasar fluida diam serta besaran massa jenis dan tekanan.</li>
+                            <li><strong>2. Tekanan Hidrostatis:</strong> Menganalisis hubungan kedalaman ($h$), massa jenis ($\rho$), percepatan gravitasi ($g$), dan tekanan hidrostatis ($P_h$).</li>
+                            <li><strong>3. Hukum Pascal:</strong> Menjelaskan prinsip penerusan tekanan dalam ruang tertutup dan aplikasinya pada sistem hidrolik.</li>
+                            <li><strong>4. Hukum Archimedes:</strong> Menganalisis gaya apung ($F_a$) serta kondisi benda terapung, melayang, dan tenggelam.</li>
+                            <li><strong>5. Tegangan Permukaan & Kapilaritas:</strong> Menjelaskan gejala kohesi, adhesi, meniskus, dan naik-turunnya fluida dalam pipa kapiler.</li>
+                            <li><strong>6. Kontekstualisasi:</strong> Mengidentifikasi penerapan fluida statis pada teknologi dan fenomena alam sehari-hari.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 3. PETA KONSEP -->
+                <section id="peta-konsep" class="content-section">
+                    <div class="card">
+                        <h2>🗺️ Peta Konsep Fluida Statis</h2>
+                        <p>Klik atau amati alur keterkaitan antarkonsep dalam materi Fluida Statis berikut:</p>
+                        <div class="concept-map-container">
+                            <div class="cm-root">FLUIDA STATIS<br><small>(Zat Alir dalam Keadaan Diam)</small></div>
+                            <div class="cm-line-down"></div>
+                            <div class="cm-branches">
+                                <div class="cm-node">
+                                    <h4>1. Tekanan Hidrostatis</h4>
+                                    <p>$P_h = \rho \cdot g \cdot h$</p>
+                                    <span>Dipengaruhi kedalaman & massa jenis</span>
+                                </div>
+                                <div class="cm-node">
+                                    <h4>2. Hukum Pascal</h4>
+                                    <p>$F_1 / A_1 = F_2 / A_2$</p>
+                                    <span>Diteruskan merata ke segala arah</span>
+                                </div>
+                                <div class="cm-node">
+                                    <h4>3. Hukum Archimedes</h4>
+                                    <p>$F_a = \rho_f \cdot g \cdot V_{\text{celup}}$</p>
+                                    <span>Terapung, Melayang, Tenggelam</span>
+                                </div>
+                                <div class="cm-node">
+                                    <h4>4. Gejala Permukaan</h4>
+                                    <p>$\gamma = F / L$ & $h = \frac{2\gamma \cos\theta}{\rho g r}$</p>
+                                    <span>Tegangan Permukaan & Kapilaritas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. MATERI PEMBELAJARAN INTERAKTIF -->
+                <section id="materi" class="content-section">
+                    <div class="card">
+                        <h2>📘 Materi Pembelajaran Interaktif</h2>
+                        <div class="tabs-materi">
+                            <button class="tab-btn active" data-materi="mat-a">A. Konsep Dasar</button>
+                            <button class="tab-btn" data-materi="mat-b">B. Tekanan Hidrostatis</button>
+                            <button class="tab-btn" data-materi="mat-c">C. Hukum Pascal</button>
+                            <button class="tab-btn" data-materi="mat-d">D. Hukum Archimedes</button>
+                            <button class="tab-btn" data-materi="mat-e">E. Tegangan Permukaan & Kapilaritas</button>
+                        </div>
+
+                        <!-- MATERI A -->
+                        <div id="mat-a" class="materi-pane active">
+                            <h3>A. Konsep Fluida Statis</h3>
+                            <p><strong>Fluida</strong> adalah zat yang dapat mengalir dan berubah bentuk mengikuti wadahnya, meliputi zat cair dan gas. <strong>Fluida Statis</strong> mempelajari fluida dalam keadaan diam (tidak mengalir).</p>
+                            <div class="formula-box">
+                                <strong>Massa Jenis ($\rho$):</strong> $\rho = \frac{m}{V}$ &nbsp;|&nbsp; <strong>Tekanan ($P$):</strong> $P = \frac{F}{A}$
+                                <ul>
+                                    <li>$\rho$ = massa jenis fluida ($\text{kg/m}^3$)</li>
+                                    <li>$m$ = massa zat ($\text{kg}$), $V$ = volume ($\text{m}^3$)</li>
+                                    <li>$P$ = tekanan ($\text{Pa}$ atau $\text{N/m}^2$), $F$ = gaya tegak lurus ($\text{N}$), $A$ = luas bidang ($\text{m}^2$)</li>
+                                </ul>
+                            </div>
+                            <div class="example-box">
+                                <strong>Contoh Soal:</strong> Sebuah tangki berisi $2.000\text{ kg}$ minyak dengan volume $2,5\text{ m}^3$. Berapakah massa jenis minyak tersebut?<br>
+                                <strong>Penyelesaian:</strong> $\rho = \frac{m}{V} = \frac{2.000\text{ kg}}{2,5\text{ m}^3} = 800\text{ kg/m}^3$.
+                            </div>
+                            <div class="context-box">
+                                <strong>Penerapan Sehari-hari:</strong> Pisau dibuat tajam (luas penampang $A$ kecil) agar menghasilkan tekanan besar saat memotong.
+                            </div>
+                            <div class="pemantik-box">
+                                <strong>💡 Pertanyaan Pemantik:</strong> Mengapa berjalan di atas lumpur dengan sepatu hak tinggi lebih mudah terperosok dibandingkan memakai sepatu bot datar?
+                            </div>
+                        </div>
+
+                        <!-- MATERI B -->
+                        <div id="mat-b" class="materi-pane">
+                            <h3>B. Tekanan Hidrostatis</h3>
+                            <p>Tekanan hidrostatis adalah tekanan di dalam zat cair yang diam akibat gaya gravitasi yang bekerja pada partikel-partikel fluida di atasnya. Semakin dalam posisi suatu titik dari permukaan, semakin besar tekanannya.</p>
+                            <div class="formula-box">
+                                <strong>Rumus Tekanan Hidrostatis:</strong> $P_h = \rho \cdot g \cdot h$ <br>
+                                <strong>Tekanan Mutlak (Total):</strong> $P_{\text{total}} = P_0 + \rho \cdot g \cdot h$
+                                <ul>
+                                    <li>$P_h$ = tekanan hidrostatis ($\text{Pa}$)</li>
+                                    <li>$\rho$ = massa jenis fluida ($\text{kg/m}^3$)</li>
+                                    <li>$g$ = percepatan gravitasi ($\text{m/s}^2$, umumnya $9,8$ atau $10\text{ m/s}^2$)</li>
+                                    <li>$h$ = kedalaman diukur dari permukaan fluida ($\text{m}$)</li>
+                                    <li>$P_0$ = tekanan atmosfer luar ($\approx 1,01 \times 10^5\text{ Pa}$)</li>
+                                </ul>
+                            </div>
+                            <div class="example-box">
+                                <strong>Contoh Soal:</strong> Seorang penyelam berada pada kedalaman $15\text{ m}$ di bawah permukaan laut ($\rho_{\text{air laut}} = 1.030\text{ kg/m}^3$, $g = 10\text{ m/s}^2$). Hitung tekanan hidrostatis yang dialami penyelam!<br>
+                                <strong>Penyelesaian:</strong> $P_h = \rho \cdot g \cdot h = 1.030 \times 10 \times 15 = 154.500\text{ Pa} = 154,5\text{ kPa}$.
+                            </div>
+                            <div class="context-box">
+                                <strong>Penerapan Sehari-hari:</strong> Dinding bendungan air dibuat semakin tebal di bagian bawah untuk menahan tekanan hidrostatis yang membesar seiring kedalaman.
+                            </div>
+                            <div class="pemantik-box">
+                                <strong>💡 Pertanyaan Pemantik:</strong> Mengapa telinga kita terasa berdengung atau nyeri saat menyelam semakin dalam ke dasar kolam renang?
+                            </div>
+                        </div>
+
+                        <!-- MATERI C -->
+                        <div id="mat-c" class="materi-pane">
+                            <h3>C. Hukum Pascal</h3>
+                            <p><strong>Bunyi Hukum Pascal:</strong> <em>"Tekanan yang diberikan pada zat cair dalam ruang tertutup akan diteruskan ke segala arah dengan sama besar."</em></p>
+                            <div class="formula-box">
+                                <strong>Rumus Hukum Pascal:</strong> $P_1 = P_2 \implies \frac{F_1}{A_1} = \frac{F_2}{A_2}$
+                                <ul>
+                                    <li>$F_1$ = gaya pada pengisap kecil ($\text{N}$)</li>
+                                    <li>$A_1$ = luas penampang pengisap kecil ($\text{m}^2$)</li>
+                                    <li>$F_2$ = gaya yang dihasilkan pada pengisap besar ($\text{N}$)</li>
+                                    <li>$A_2$ = luas penampang pengisap besar ($\text{m}^2$)</li>
+                                </ul>
+                            </div>
+                            <div class="example-box">
+                                <strong>Contoh Soal:</strong> Dongkrak hidrolik memiliki luas penampang kecil $A_1 = 0,01\text{ m}^2$ dan penampang besar $A_2 = 0,5\text{ m}^2$. Jika gaya tekan $F_1 = 200\text{ N}$ diberikan, berapa beban maksimal $F_2$ yang dapat diangkat?<br>
+                                <strong>Penyelesaian:</strong> $F_2 = F_1 \times \frac{A_2}{A_1} = 200 \times \frac{0,5}{0,01} = 10.000\text{ N}$.
+                            </div>
+                            <div class="context-box">
+                                <strong>Penerapan Sehari-hari:</strong> Dongkrak hidrolik, rem cakram hidrolik mobil, alat pengangkat mobil di tempat cuci kendaraan, dan kursi dokter gigi.
+                            </div>
+                            <div class="pemantik-box">
+                                <strong>💡 Pertanyaan Pemantik:</strong> Bagaimana seorang mekanik hanya dengan satu tangan dapat mengangkat mobil bermassa $1,5\text{ ton}$ menggunakan dongkrak hidrolik?
+                            </div>
+                        </div>
+
+                        <!-- MATERI D -->
+                        <div id="mat-d" class="materi-pane">
+                            <h3>D. Hukum Archimedes</h3>
+                            <p><strong>Bunyi Hukum Archimedes:</strong> <em>"Sebuah benda yang dicelupkan sebagian atau seluruhnya ke dalam fluida akan mengalami gaya ke atas (gaya apung) yang besarnya sama dengan berat fluida yang dipindahkan oleh benda tersebut."</em></p>
+                            <div class="formula-box">
+                                <strong>Rumus Gaya Apung ($F_a$):</strong> $F_a = \rho_f \cdot g \cdot V_{\text{tercelup}}$ <br>
+                                <strong>Berat Semu di dalam Fluida:</strong> $w_{\text{semu}} = w_{\text{udara}} - F_a$
+                                <ul>
+                                    <li>$F_a$ = gaya apung / gaya ke atas ($\text{N}$)</li>
+                                    <li>$\rho_f$ = massa jenis fluida ($\text{kg/m}^3$)</li>
+                                    <li>$V_{\text{tercelup}}$ = volume benda yang tercelup dalam fluida ($\text{m}^3$)</li>
+                                    <li><strong>Terapung:</strong> $\rho_{\text{benda}} < \rho_f$ ($F_a = w$ saat seimbang sebagian tercelup)</li>
+                                    <li><strong>Melayang:</strong> $\rho_{\text{benda}} = \rho_f$ ($F_a = w$, seluruh volume tercelup)</li>
+                                    <li><strong>Tenggelam:</strong> $\rho_{\text{benda}} > \rho_f$ ($F_a < w$, benda menyentuh dasar)</li>
+                                </ul>
+                            </div>
+                            <div class="example-box">
+                                <strong>Contoh Soal:</strong> Sebuah balok bervolume $0,02\text{ m}^3$ tercelup seluruhnya di dalam air ($\rho_{\text{air}} = 1.000\text{ kg/m}^3$, $g = 10\text{ m/s}^2$). Hitung gaya apung yang bekerja pada balok!<br>
+                                <strong>Penyelesaian:</strong> $F_a = \rho_f \cdot g \cdot V_{\text{tercelup}} = 1.000 \times 10 \times 0,02 = 200\text{ N}$.
+                            </div>
+                            <div class="context-box">
+                                <strong>Penerapan Sehari-hari:</strong> Kapal laut baja, kapal selam (mengatur tangki pemberat), balon udara, dan hidrometer.
+                            </div>
+                            <div class="pemantik-box">
+                                <strong>💡 Pertanyaan Pemantik:</strong> Mengapa kapal laut yang terbuat dari baja bermassa ribuan ton dapat mengapung di laut, sedangkan sekrup baja kecil langsung tenggelam?
+                            </div>
+                        </div>
+
+                        <!-- MATERI E -->
+                        <div id="mat-e" class="materi-pane">
+                            <h3>E. Tegangan Permukaan dan Kapilaritas</h3>
+                            <p><strong>Tegangan Permukaan ($\gamma$):</strong> Kecenderungan permukaan zat cair untuk menegang sehingga permukaannya tampak seperti selaput elastis akibat gaya kohesi antarpartikel cairan.</p>
+                            <p><strong>Kapilaritas:</strong> Peristiwa naik atau turunnya permukaan zat cair di dalam pembuluh atau pipa kapiler (berdiameter sangat kecil) akibat interaksi gaya kohesi dan adhesi.</p>
+                            <div class="formula-box">
+                                <strong>Tegangan Permukaan:</strong> $\gamma = \frac{F}{L}$ (untuk kawat U dua permukaan: $L = 2l$) <br>
+                                <strong>Kenaikan/Penurunan Kapiler:</strong> $h = \frac{2 \gamma \cos\theta}{\rho \cdot g \cdot r}$
+                                <ul>
+                                    <li>$\gamma$ = tegangan permukaan ($\text{N/m}$)</li>
+                                    <li>$F$ = gaya permukaan ($\text{N}$), $L$ = panjang permukaan ($\text{m}$)</li>
+                                    <li>$h$ = kenaikan/penurunan cairan ($\text{m}$), $\theta$ = sudut kontak, $r$ = jari-jari pipa kapiler ($\text{m}$)</li>
+                                </ul>
+                            </div>
+                            <div class="example-box">
+                                <strong>Contoh Soal:</strong> Sebuah pipa kapiler berjari-jari $0,5\text{ mm}$ ($5 \times 10^{-4}\text{ m}$) dimasukkan ke dalam air ($\rho = 1.000\text{ kg/m}^3$, $\gamma = 0,072\text{ N/m}$, $\theta = 0^\circ$, $g = 10\text{ m/s}^2$). Berapa tinggi kenaikan air?<br>
+                                <strong>Penyelesaian:</strong> $h = \frac{2 \times 0,072 \times \cos 0^\circ}{1.000 \times 10 \times 5 \times 10^{-4}} = \frac{0,144}{5} = 0,0288\text{ m} = 2,88\text{ cm}$.
+                            </div>
+                            <div class="context-box">
+                                <strong>Penerapan Sehari-hari:</strong> Serangga anggang-anggang berjalan di atas air, tetesan embun berbentuk bulat, naiknya air tanah melalui pembuluh xilem tumbuhan, dan meresapnya air pada tisu.
+                            </div>
+                            <div class="pemantik-box">
+                                <strong>💡 Pertanyaan Pemantik:</strong> Bagaimana air dari dalam tanah dapat naik hingga ke pucuk daun pohon setinggi puluhan meter tanpa bantuan pompa mekanik?
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. LABORATORIUM VIRTUAL -->
+                <section id="lab-virtual" class="content-section">
+                    <div class="card">
+                        <h2>🧪 Laboratorium Virtual Fluida Statis</h2>
+                        <div class="tabs-sim">
+                            <button class="sim-tab-btn active" data-sim="sim-1">1. Tekanan Hidrostatis</button>
+                            <button class="sim-tab-btn" data-sim="sim-2">2. Hukum Pascal</button>
+                            <button class="sim-tab-btn" data-sim="sim-3">3. Hukum Archimedes</button>
+                            <button class="sim-tab-btn" data-sim="sim-4">4. Tegangan Permukaan & Kapilaritas</button>
+                        </div>
+
+                        <!-- SIMULASI 1: TEKANAN HIDROSTATIS -->
+                        <div id="sim-1" class="sim-pane active">
+                            <h3>Simulasi 1: Tekanan Hidrostatis ($P_h = \rho g h$)</h3>
+                            <div class="sim-grid">
+                                <div class="sim-controls">
+                                    <label>Kedalaman Titik Ukur ($h$): <strong id="val-h">5</strong> m</label>
+                                    <input type="range" id="slider-h" min="0" max="20" step="0.5" value="5">
+
+                                    <label>Jenis & Massa Jenis Fluida ($\rho$): <strong id="val-rho1">1000</strong> kg/m³</label>
+                                    <select id="select-fluid1">
+                                        <option value="800">Minyak Tanah (800 kg/m³)</option>
+                                        <option value="1000" selected>Air Tawar (1.000 kg/m³)</option>
+                                        <option value="1030">Air Laut (1.030 kg/m³)</option>
+                                        <option value="13600">Air Raksa / Merkuri (13.600 kg/m³)</option>
+                                    </select>
+
+                                    <div class="result-panel">
+                                        <p>Percepatan Gravitasi ($g$): <strong>9,8 m/s²</strong></p>
+                                        <p>Tekanan Hidrostatis ($P_h$): <span class="highlight-val" id="res-ph">49.000 Pa (49,00 kPa)</span></p>
+                                        <p>Tekanan Mutlak ($P_0 + P_h$): <strong id="res-ptot">150.325 Pa</strong></p>
+                                    </div>
+                                    <div class="conclusion-box" id="conc-sim1">
+                                        <strong>Kesimpulan:</strong> Pada kedalaman 5 m dalam air tawar, tekanan hidrostatis sebesar 49,00 kPa. Semakin dalam sensor diturunkan, tekanan meningkat secara linear.
+                                    </div>
+                                </div>
+                                <div class="sim-visual-col">
+                                    <canvas id="canvas-sim1" width="320" height="260"></canvas>
+                                    <div class="chart-container">
+                                        <canvas id="chart-sim1"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SIMULASI 2: HUKUM PASCAL -->
+                        <div id="sim-2" class="sim-pane">
+                            <h3>Simulasi 2: Pompa Hidrolik Hukum Pascal ($F_1/A_1 = F_2/A_2$)</h3>
+                            <div class="sim-grid">
+                                <div class="sim-controls">
+                                    <label>Gaya Input Piston 1 ($F_1$): <strong id="val-f1">100</strong> N</label>
+                                    <input type="range" id="slider-f1" min="10" max="500" step="10" value="100">
+
+                                    <label>Luas Penampang Piston 1 ($A_1$): <strong id="val-a1">0.02</strong> m²</label>
+                                    <input type="range" id="slider-a1" min="0.01" max="0.10" step="0.01" value="0.02">
+
+                                    <label>Luas Penampang Piston 2 ($A_2$): <strong id="val-a2">0.20</strong> m²</label>
+                                    <input type="range" id="slider-a2" min="0.05" max="0.50" step="0.05" value="0.20">
+
+                                    <div class="result-panel">
+                                        <p>Tekanan Fluida ($P$): <strong id="res-p-pascal">5.000 Pa</strong></p>
+                                        <p>Gaya Angkat Piston 2 ($F_2$): <span class="highlight-val" id="res-f2">1.000 N</span></p>
+                                        <p>Keuntungan Mekanis ($A_2/A_1$): <strong id="res-km">10x lipat</strong></p>
+                                    </div>
+                                </div>
+                                <div class="sim-visual-col">
+                                    <canvas id="canvas-sim2" width="380" height="280"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SIMULASI 3: HUKUM ARCHIMEDES -->
+                        <div id="sim-3" class="sim-pane">
+                            <h3>Simulasi 3: Hukum Archimedes ($F_a = \rho_f g V_{\text{celup}}$)</h3>
+                            <div class="sim-grid">
+                                <div class="sim-controls">
+                                    <label>Massa Benda ($m$): <strong id="val-mb">4</strong> kg</label>
+                                    <input type="range" id="slider-mb" min="1" max="15" step="0.5" value="4">
+
+                                    <label>Volume Benda ($V_b$): <strong id="val-vb">0.005</strong> m³ (5 Liter)</label>
+                                    <input type="range" id="slider-vb" min="0.001" max="0.010" step="0.001" value="0.005">
+
+                                    <label>Massa Jenis Fluida ($\rho_f$): <strong id="val-rhof3">1000</strong> kg/m³</label>
+                                    <input type="range" id="slider-rhof3" min="700" max="1500" step="50" value="1000">
+
+                                    <div class="result-panel">
+                                        <p>Massa Jenis Benda ($\rho_b$): <strong id="res-rhob">800 kg/m³</strong></p>
+                                        <p>Berat Benda di Udara ($w$): <strong id="res-w">39,20 N</strong></p>
+                                        <p>Gaya Apung ($F_a$): <span class="highlight-val" id="res-fa">39,20 N</span></p>
+                                        <p>Berat Semu ($w_{\text{semu}}$): <strong id="res-wsemu">0,00 N</strong></p>
+                                        <p>Status Benda: <span class="badge-status" id="res-status-arch">TERAPUNG</span></p>
+                                    </div>
+                                    <div class="conclusion-box" id="conc-sim3">
+                                        <strong>Penjelasan Ilmiah:</strong> Massa jenis benda lebih kecil dari fluida, sehingga benda terapung sebagian di permukaan hingga $F_a = w$.
+                                    </div>
+                                </div>
+                                <div class="sim-visual-col">
+                                    <canvas id="canvas-sim3" width="350" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SIMULASI 4: TEGANGAN PERMUKAAN & KAPILARITAS -->
+                        <div id="sim-4" class="sim-pane">
+                            <h3>Simulasi 4: Tegangan Permukaan & Pipa Kapiler</h3>
+                            <div class="sim-grid">
+                                <div class="sim-controls">
+                                    <label>Pilih Fenomena / Zat Cair:</label>
+                                    <select id="select-capillary">
+                                        <option value="water">Air dalam Pipa Kaca (Adhesi &gt; Kohesi, θ = 0°)</option>
+                                        <option value="mercury">Air Raksa dalam Pipa Kaca (Kohesi &gt; Adhesi, θ = 140°)</option>
+                                    </select>
+
+                                    <label>Jari-jari Pipa Kapiler ($r$): <strong id="val-r">0.5</strong> mm</label>
+                                    <input type="range" id="slider-r" min="0.2" max="2.0" step="0.1" value="0.5">
+
+                                    <div class="result-panel">
+                                        <p>Tegangan Permukaan ($\gamma$): <strong id="res-gamma">0,072 N/m</strong></p>
+                                        <p>Bentuk Meniskus: <strong id="res-meniscus">Meniskus Cekung</strong></p>
+                                        <p>Perubahan Ketinggian ($h$): <span class="highlight-val" id="res-hcap">+2,94 cm (Naik)</span></p>
+                                    </div>
+                                    <div class="conclusion-box" id="conc-sim4">
+                                        <strong>Penjelasan Fisika:</strong> Gaya adhesi antara molekul air dan dinding kaca lebih kuat daripada gaya kohesi antarpartikel air, menyebabkan permukaan naik membentuk meniskus cekung. Semakin kecil jari-jari pipa ($r$), kenaikan cairan semakin tinggi.
+                                    </div>
+                                </div>
+                                <div class="sim-visual-col">
+                                    <canvas id="canvas-sim4" width="360" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- 6. KUIS INTERAKTIF (10 SOAL) -->
+                <section id="kuis" class="content-section">
+                    <div class="card">
+                        <h2>⚡ Kuis Interaktif (10 Soal Latihan)</h2>
+                        <p>Jawab setiap soal untuk mendapatkan umpan balik langsung beserta pembahasannya. Urutan soal dan opsi diacak secara otomatis!</p>
+                        <div class="quiz-header-bar">
+                            <span id="quiz-progress">Soal 1 dari 10</span>
+                            <span id="quiz-score-live">Skor Sementara: 0</span>
+                            <button class="btn-secondary" onclick="initQuiz()">🔄 Acak Ulang Kuis</button>
+                        </div>
+                        <div id="quiz-container" class="quiz-box"></div>
+                    </div>
+                </section>
+
+                <!-- 7. EVALUASI PEMBELAJARAN (15 SOAL) -->
+                <section id="evaluasi" class="content-section">
+                    <div class="card">
+                        <h2>📝 Evaluasi Akhir Pembelajaran</h2>
+                        <p>Kerjakan seluruh 15 soal pilihan ganda berikut untuk mengukur ketuntasan belajar Anda pada materi Fluida Statis.</p>
+                        <div id="eval-form-container"></div>
+                        <div id="eval-result-container" class="hidden"></div>
+                    </div>
+                </section>
+
+                <!-- 8. REFLEKSI PEMBELAJARAN -->
+                <section id="refleksi" class="content-section">
+                    <div class="card">
+                        <h2>💭 Refleksi Pembelajaran Peserta Didik</h2>
+                        <p>Tuliskan pengalaman dan pemahaman belajarmu setelah mengeksplorasi materi dan laboratorium virtual Fluida Statis.</p>
+                        <form id="reflection-form">
+                            <div class="form-group">
+                                <label>1. Apa konsep fluida statis yang paling kamu pahami?</label>
+                                <textarea id="ref-1" rows="3" required placeholder="Tuliskan jawabanmu..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>2. Bagian materi mana yang masih sulit dipahami?</label>
+                                <textarea id="ref-2" rows="3" required placeholder="Tuliskan jawabanmu..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>3. Apa manfaat mempelajari fluida statis dalam kehidupan sehari-hari?</label>
+                                <textarea id="ref-3" rows="3" required placeholder="Tuliskan jawabanmu..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>4. Bagaimana pengalamanmu menggunakan laboratorium virtual?</label>
+                                <textarea id="ref-4" rows="3" required placeholder="Tuliskan jawabanmu..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">💾 Simpan & Kirim Refleksi ke Spreadsheet</button>
+                        </form>
+                        <div id="reflection-status" class="status-msg"></div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
